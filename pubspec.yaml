@@ -1,0 +1,53 @@
+name: my_app
+description: Ammel - child behavioral assessment app
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Local storage (auth, sessions, children, admin — everything except chat)
+  shared_preferences: ^2.2.2
+
+  # File picking for doctor upload screen
+  image_picker: ^1.1.2
+
+  # Runtime camera / photo permissions (fixes picker on real devices)
+  permission_handler: ^11.3.1
+
+  # Firebase — chat only
+  firebase_core: ^3.6.0
+  cloud_firestore: ^5.4.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+  # Generates the Android/iOS launcher icon from a single source image.
+  flutter_launcher_icons: ^0.13.1
+
+# ── App launcher icon configuration ──────────────────────────────────────────
+# Run ONCE after `flutter pub get`:
+#     dart run flutter_launcher_icons
+# This generates every Android icon size from assets/app_icon.png and wires
+# them into the native Android project automatically.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/app_icon.png"
+  # Adaptive icon for modern Android (background + foreground).
+  adaptive_icon_background: "#FDE8C8"
+  adaptive_icon_foreground: "assets/app_icon.png"
+
+flutter:
+  uses-material-design: true
+
+  # Logo shown on the landing/login page.
+  assets:
+    - assets/logo.png
+    - assets/app_icon.png
